@@ -14,7 +14,7 @@ on:
         type: string
         required: false
   schedule:
-    - cron: '27 3 * * *'
+    - cron: '27 3 * * 1'  # 每周一 11:27（北京时间）
 
 permissions:
   contents: read
