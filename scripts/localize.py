@@ -56,6 +56,10 @@ def allowed(path, kind, source):
     match = PATH.fullmatch(path)
     if not match or match[1] in EXCLUDED or kind not in KINDS:
         return False
+    # GPUI converts these strings into typed buttons before assigning the
+    # Escape key and initial focus. Zed's custom prompt also checks "Cancel".
+    if kind == "prompt_answer" and source.lower() in {"cancel", "ok"}:
+        return False
     if path == MENU and source == "Window":
         return False
     if path == "crates/workspace/src/notifications.rs" and source in {"Allow", "Deny"}:

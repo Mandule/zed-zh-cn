@@ -587,8 +587,7 @@
     [353, 28, "ae6c8ff73f85fb6b72b6705b35ab5006", "placeholder", "Edit message － @ to include context"]
   ],
   "crates/agent_ui/src/inline_assistant.rs": [
-    [279, 30, "824165fa00376c1a9aeefc4c71522929", "prompt_answer", "Configure"],
-    [279, 43, "824165fa00376c1a9aeefc4c71522929", "prompt_answer", "Cancel"]
+    [279, 30, "824165fa00376c1a9aeefc4c71522929", "prompt_answer", "Configure"]
   ],
   "crates/agent_ui/src/inline_prompt_editor.rs": [
     [130, 39, "043b64022cd7180abe9ff60b799544c4", "tooltip", "Add Context"],
@@ -875,14 +874,11 @@
     [2364, 47, "529b63eee7aa90f00abf09a802943dd6", "error_prompt", "Failed to move channel down"],
     [2524, 37, "b432ec7e260b8c803af438b56a98e4fd", "prompt_message", "Are you sure you want to leave \"#{}\"?"],
     [2529, 14, "b6aa5ae32a701116fc04da1a24d38ce0", "prompt_answer", "Leave"],
-    [2529, 23, "b6aa5ae32a701116fc04da1a24d38ce0", "prompt_answer", "Cancel"],
     [2543, 31, "2ded652d4d7c9ea0c1229fb68d8c4224", "error_prompt", "Failed to leave channel"],
     [2555, 16, "27159ee62673a86de973daeb171d676e", "prompt_message", "Are you sure you want to remove the channel \"{}\"?"],
     [2562, 18, "0054485c7c59c4cbc803295a075e34ab", "prompt_answer", "Remove"],
-    [2562, 28, "0054485c7c59c4cbc803295a075e34ab", "prompt_answer", "Cancel"],
     [2592, 12, "9d358af0551181cc58f53ad4249da19d", "prompt_message", "Are you sure you want to remove \"{}\" from your contacts?"],
     [2599, 14, "207c2ea5d5ff8bd588656f2d3394a2c6", "prompt_answer", "Remove"],
-    [2599, 24, "207c2ea5d5ff8bd588656f2d3394a2c6", "prompt_answer", "Cancel"],
     [2612, 31, "58df34e6597a2593358c56dc99ba03a3", "error_prompt", "Failed to remove contact"],
     [2627, 16, "3fc1fb7453bdbf55c003afb072a2678c", "error_prompt", "Failed to respond to contact request"],
     [2652, 35, "694c99e84252d75cf4d7c3f43c83107b", "error_prompt", "Call failed"],
@@ -1939,9 +1935,7 @@
     [12, 12, "5acdb7675465e4bbb89e7c2f9b560136", "action_description", "Opens the Zed repository on GitHub."],
     [14, 12, "f41de05ecb1c200d278741693652fa1f", "action_description", "Copies installed extensions to the clipboard for bug reports."],
     [65, 24, "87ce6a40d03b7602ca76bf76eeac0c53", "prompt_message", "Copied into clipboard"],
-    [67, 26, "281528ea1af86247aeb5094b9f8d0204", "prompt_answer", "OK"],
-    [78, 20, "f46f82b5b4f66c1c48391ab83b1d66d1", "prompt_message", "Copied into clipboard"],
-    [80, 22, "697051a4f12b9e4107cbdf271da7858b", "prompt_answer", "OK"]
+    [78, 20, "f46f82b5b4f66c1c48391ab83b1d66d1", "prompt_message", "Copied into clipboard"]
   ],
   "crates/file_finder/src/file_finder.rs": [
     [58, 12, "5c80210e0395ac112247aff46dfc5854", "action_description", "Selects the previous item in the file finder."],
@@ -1995,7 +1989,6 @@
     [1078, 31, "d1fa93bbb0b7225c65b6d7295272f35e", "error_prompt", "Failed to create branch"],
     [1098, 35, "1d522dc22f14e5a523e8031fa013f2ab", "error_prompt", "Failed to create remote"],
     [1157, 34, "5a9f3ffca77deb4f3527d57570ecbe1c", "prompt_answer", "Force Delete"],
-    [1157, 50, "5a9f3ffca77deb4f3527d57570ecbe1c", "prompt_answer", "Cancel"],
     [1253, 58, "03faca6c841a567b49f8d61c1ed05e43", "placeholder", "Select a branch…"],
     [1255, 16, "ae47c4ee22c74ec7852c5370ef54a2fc", "placeholder", "Switch or type to create a branch…"],
     [1257, 44, "3d9d95a923570b8618c77989f4ec7a97", "placeholder", "Enter a name for this remote…"],
@@ -2075,7 +2068,6 @@
     [1059, 12, "7776a6342447980295bbe34af4d65711", "prompt_answer", "Apply"],
     [1086, 12, "96c23401f6fa92af4433fa1ae45db854", "prompt_answer", "Pop"],
     [1113, 12, "01ada702ccfdfeef04f623f9d2f84bdc", "prompt_answer", "Drop"],
-    [1165, 26, "87159a0c26cf3decd639dbe05d947bbf", "prompt_answer", "Cancel"],
     [1611, 28, "dc64c9191c5ecefddbe9fd8f98002d4a", "tooltip", "Buffer Search"],
     [1627, 47, "463ab9b4417ab745b1219736d7b65c95", "tooltip", "Show in Git Graph"],
     [1642, 55, "980d04d4f6a0da0bfede5b0b774d68f8", "tooltip", "View on {}"]
@@ -2230,7 +2222,6 @@
     [3678, 12, "e98a76698a2262741ca736c2675d5415", "prompt_message", "Discard changes to these files?"],
     [3741, 28, "86e5294a29a1dc45ba7387b24e6bf77a", "prompt_message", "Trash these files?"],
     [3772, 31, "6517394bf26ba3eb221f1daeff81d781", "error_prompt", "Failed to trash files"],
-    [4417, 78, "d1e0bb87daf81b21293d8c5c2db1c2d1", "prompt_answer", "OK"],
     [4426, 16, "eae859cc31da8bdb9198c539401e940c", "error_prompt", "There are still conflicts. You must stage these before committing"],
     [4463, 28, "c308173b08c2e4fde3dd17191c31768a", "error_prompt", "No changes to commit"],
     [4572, 20, "3f54c5e080add1c22f68dc71e0653158", "prompt_message", "This commit was already pushed to {}."],
@@ -2238,7 +2229,6 @@
     [5073, 24, "e423137b6041248b055c6e44912a25d7", "picker_prompt", "Pick which remote to fetch"],
     [5173, 16, "618267bccd4ffefc9286aca804690a86", "prompt_message", "Unable to initialize a git repository"],
     [5174, 21, "43ab3c8f60e9fb141e33083f89e19734", "prompt_detail", "Open a directory first"],
-    [5175, 18, "29f504627a9a4c6abc50dd1565dd8c92", "prompt_answer", "OK"],
     [5201, 16, "abf9c870e6bd20ef1505c6bcb36365e4", "picker_prompt", "Where would you like to initialize this git repository?"],
     [5592, 24, "3a7c599f0941be78005fe5778d6c826c", "picker_prompt", "Pick which remote to push to"],
     [6508, 66, "1bfcdccd28a44b28cc74e219b783ab80", "placeholder", "Enter commit message"],
@@ -2519,7 +2509,6 @@
     [1012, 16, "4ed2f834f6660563aa2995fbc5a20197", "tooltip", "Force Delete Worktree"],
     [1020, 16, "9898e9e0394ba785a56e01b050b61510", "tooltip", "Delete Worktree"],
     [1336, 34, "5a9f3ffca77deb4f3527d57570ecbe1c", "prompt_answer", "Force Delete"],
-    [1336, 50, "5a9f3ffca77deb4f3527d57570ecbe1c", "prompt_answer", "Cancel"],
     [1565, 8, "6e9515afe8439aa32e7db04295e556fe", "placeholder", "Find a worktree or branch, or type to create…"],
     [2125, 36, "1ea6afe62c0562b19a540b8af7b9909b", "git_worktree_picker_label", "Create new worktree based on {branch_label}"],
     [2142, 36, "2fe735fc64dcc8951e8f5443b3fea01b", "git_worktree_picker_label", "Create new worktree based on {branch_label}"],
@@ -2586,7 +2575,6 @@
   "crates/install_cli/src/install_cli_binary.rs": [
     [15, 12, "95e666ba51c51de300847447349b9a35", "action_description", "Installs the Zed CLI tool to the system PATH."],
     [89, 16, "9cb04be9fed2925031d949c281e4fe24", "prompt_message", "CLI should already be installed"],
-    [91, 18, "8ffb645d80ab748f514a3c1e0aa307cc", "prompt_answer", "OK"],
     [111, 36, "18da36230b027ff5f52c57724c73caa8", "notification", "You can add `zed` to your PATH manually."],
     [114, 44, "0913464308d94bd7cf6fee0a71022674", "notification_title", "Couldn't install the Zed CLI"],
     [132, 24, "2baa6a812dc9787ea3862b4745da2f54", "toast", "Installed `zed` to {}. You can launch {} from your terminal."],
@@ -2933,9 +2921,7 @@
     [367, 60, "00dbba74c3dbe475d13eb788be3f1fda", "button", "Finish Setup"],
     [414, 8, "68fe076b3f3c849cd4c94ca141492a37", "tab_title", "Onboarding"],
     [501, 29, "acbb91b3ca9131cbaf473befc36d62fd", "prompt_message", "Could not find or load a {source} settings file"],
-    [503, 22, "b42a44ec33063cce684bc54c84cbbe3a", "prompt_answer", "OK"],
     [519, 14, "bc85396bd67b1feea7a27f0b7998325a", "prompt_answer", "Import"],
-    [519, 24, "bc85396bd67b1feea7a27f0b7998325a", "prompt_answer", "Cancel"],
     [544, 28, "15dc7b4405cc66ca5fade351ddf23184", "status_toast", "Your {} settings were successfully imported."],
     [567, 20, "51911af542b2408708e9eb3963b9340d", "status_toast", "Failed to import settings. See log for details"],
     [575, 32, "541fa3e389fba9132eb24f9ee2537d00", "context_menu_action", "Open Log"]
@@ -2947,8 +2933,7 @@
     [175, 32, "1d325746738ed113d94e38b7bb6d0031", "button", "New Window"],
     [930, 37, "ce93148983b2e805b5da8d20e3142240", "prompt_message", "{prompted_path:?} already exists. Do you want to replace it?"],
     [932, 32, "504126e3da6b8bed79111a7c32367bc1", "prompt_detail", "A file or folder with the same name already exists. Replacing it will overwrite its current contents."],
-    [934, 30, "77bdc7932d6c4f1ca1aecd1e3e130dac", "prompt_answer", "Replace"],
-    [934, 41, "77bdc7932d6c4f1ca1aecd1e3e130dac", "prompt_answer", "Cancel"]
+    [934, 30, "77bdc7932d6c4f1ca1aecd1e3e130dac", "prompt_answer", "Replace"]
   ],
   "crates/outline/src/outline.rs": [
     [275, 8, "58b6caf9734cf875b1164142e2efd3c5", "placeholder", "Search buffer symbols..."]
@@ -3127,13 +3112,11 @@
     [1320, 44, "4b2fb81c5817ddf00365d668a7233b65", "context_menu_action", "Collapse All"],
     [2677, 37, "3a662ee111150bca7332faff84a0f8c0", "prompt_message", "Discard changes to {}?"],
     [2678, 71, "ab0192470d72d03c62eda29ea8d48f5a", "prompt_answer", "Restore"],
-    [2678, 82, "ab0192470d72d03c62eda29ea8d48f5a", "prompt_answer", "Cancel"],
     [2852, 35, "c05a741f629190a1930b1e3047f20612", "prompt_message", "Do you want to trash"],
     [2854, 16, "1587f6bb77d5d59520ca551cd0358193", "prompt_message", "Are you sure you want to permanently delete"],
     [2856, 21, "2baacdf379775747a13b6e3c81e9739a", "prompt_detail", "This cannot be undone."],
     [2871, 38, "079e99d373dcd8c04247d253d9cc24cc", "prompt_message", ".. 1 file not shown"],
     [2873, 46, "4127167026e2e7a0723171ecfed84145", "prompt_message", ".. {omitted_count} files not shown"],
-    [2960, 49, "d07eb6a24981f6fa25dc9697435187a9", "prompt_answer", "Cancel"],
     [3955, 44, "3544559ee44d8f8e564db7047b4d7ab2", "toast", "Downloading 0/{} files..."],
     [3972, 44, "b8895770b54310bf96b7bef2cb60e68b", "toast", "Downloading {}/{} files..."],
     [4006, 44, "d37abaa4b96dd33e9a93d157e11a3437", "toast", "Downloaded {} files"],
@@ -3141,7 +3124,6 @@
     [5118, 28, "a5376f6d812c91492bd7fc822577c3ca", "prompt_message", "already exists in the destination folder. "],
     [5119, 28, "12065e27fe48d1038a3dc8058039789b", "prompt_message", "Do you want to replace it?"],
     [5129, 34, "c0ee8de802a4e6e01eccc21eb16f0f6f", "prompt_answer", "Replace"],
-    [5129, 45, "c0ee8de802a4e6e01eccc21eb16f0f6f", "prompt_answer", "Cancel"],
     [6684, 44, "b8fe9835ba8666368c01a38981837353", "tooltip_meta", "Symbolic Link"],
     [8281, 58, "3e13148905136c7a615c7811f172c82a", "label", "{} entries"],
     [8337, 13, "5c9e3e76ba835559a92fbd15fed33ac5", "panel_tooltip", "Project Panel"],
@@ -3158,8 +3140,7 @@
     [813, 49, "8dcd0623f27fae0be7e275f70e97ab85", "project_panel_undo_error", "Failed to trash `{name}`."],
     [854, 31, "52a4558ed3b294a40f48ad05214349aa", "project_panel_undo_error", "item"],
     [865, 20, "104b568a0a0e38730a73b68234175c45", "project_panel_undo_error", "Failed to restore `{name}`. Something already exists at its original location."],
-    [867, 29, "dab9ab2418ed2f067c738d8be259c861", "project_panel_undo_error", "Failed to restore `{name}`. It may have been permanently deleted."],
-    [999, 49, "d07eb6a24981f6fa25dc9697435187a9", "prompt_answer", "Cancel"]
+    [867, 29, "dab9ab2418ed2f067c738d8be259c861", "project_panel_undo_error", "Failed to restore `{name}`. It may have been permanently deleted."]
   ],
   "crates/project_symbols/src/project_symbols.rs": [
     [115, 8, "1cb57a0b358427368818332a17944b6e", "placeholder", "Search project symbols..."]
@@ -3181,9 +3162,7 @@
   ],
   "crates/recent_projects/src/recent_projects.rs": [
     [283, 67, "e9bff5c6d98877150b3b5060e71c461b", "prompt_message", "Invalid path"],
-    [283, 101, "e9bff5c6d98877150b3b5060e71c461b", "prompt_answer", "OK"],
     [436, 24, "e0076440b7f257c2f8fd7b19163c953f", "prompt_message", "Cannot open Dev Container from remote project"],
-    [438, 26, "2c122cac7b4afab5c88ad23425e58606", "prompt_answer", "OK"],
     [857, 8, "29c4e7efa06a533919151aec9c61e067", "placeholder", "Search projects…"],
     [965, 56, "22dd7d622f7716239fd4ac0b12ecd467", "project_picker_header", "Current Folders"],
     [979, 52, "d9ae6d88d57043206b401cc3e409217a", "project_picker_header", "This Window"],
@@ -3235,7 +3214,6 @@
     [1378, 51, "c0026b250ec220ea6fdf8cf45ac5d523", "button", "New Window"],
     [1825, 28, "6273f67b9a0aa73703686d621680ec86", "error_prompt", "Failed to connect"],
     [2274, 28, "0ad8394db97561f6dd798487587d3ce9", "prompt_message", "Failed to start Dev Container. See logs for details"],
-    [2276, 30, "196e563e6a053ec5ccf3b329c82cfef9", "prompt_answer", "OK"],
     [2360, 58, "5b2d0ae1411d835bf482df6c1fab10cb", "label", "Error Creating Dev Container:"],
     [2390, 58, "d494210e131105185812404eb1dda12d", "label", "Open Zed Log"],
     [2421, 58, "6db0390773df2d28eebb07bb589d35bf", "label", "Exit"],
@@ -3366,7 +3344,6 @@
     [1544, 40, "579953d00f1d5116c3ed0e674fc26193", "placeholder", "Search all files…"],
     [1945, 32, "d2ab9919bac7caee4646526a8c6f4f3c", "prompt_answer", "Save"],
     [1945, 40, "d2ab9919bac7caee4646526a8c6f4f3c", "prompt_answer", "Don't Save"],
-    [1945, 54, "d2ab9919bac7caee4646526a8c6f4f3c", "prompt_answer", "Cancel"],
     [1949, 24, "509259ce3ab937aba2106cab17b2086f", "prompt_message", "Project search buffer contains unsaved edits. Do you want to save it?"],
     [2526, 20, "0ab318df7544abede689d9ca9edd2bef", "label", "Start typing to search. For more options:"],
     [2528, 20, "f209ade44fda05af1d95cd43f24352cc", "label", "Hit enter to search. For more options:"],
@@ -7071,7 +7048,6 @@
     [439, 43, "c0690efad6556259ffae7a7dc1591c89", "tooltip", "Delete Skill"],
     [451, 40, "1dcac7ba69664ba0f6d7196e032f7894", "prompt_message", "Delete the {skill_scope} skill \"{skill_name}\"?"],
     [462, 34, "3873be691f04155df57927f8e65b6ea4", "prompt_answer", "Delete"],
-    [462, 44, "3873be691f04155df57927f8e65b6ea4", "prompt_answer", "Cancel"],
     [491, 84, "f8ef113c9b9571d98b74a0a43ac891b2", "button", "Open"]
   ],
   "crates/settings_ui/src/pages/tool_permissions_setup.rs": [
@@ -7641,28 +7617,22 @@
     [233, 12, "aa7a0e36326dcd78f3b3a0d51cad9bf5", "action_description", "Executes a shell command."],
     [235, 12, "6f1cad86259593086421e0bf0146d202", "action_description", "Indicates that an argument is required for the command."],
     [343, 12, "a1ce7c452dfd206f72684496848230f8", "prompt_message", "Argument required"],
-    [345, 14, "dccbd2e851d4153b7948195ec3a3310b", "prompt_answer", "Cancel"],
     [380, 28, "ba9657425aebdb4f43ab7edbb188de54", "prompt_message", "No file name"],
     [381, 33, "33d7c21f121f9f0022ff08b0dbf01b2b", "prompt_detail", "Partial buffer write requires file name."],
-    [382, 30, "d64aeaa1f6b18606523162a4546a621b", "prompt_answer", "Cancel"],
     [402, 59, "31137874031787e65140e167aaf5a4e1", "error_prompt", "Failed to save"],
     [410, 28, "f7facf68ffe60689ce7fe65aae3720a9", "prompt_message", "Use ! to write partial buffer"],
     [411, 33, "4de8ad27738e0d6bc1fdfe36ee9e4d10", "prompt_detail", "Overwriting the current file with selected buffer content requires '!'."],
-    [412, 30, "3f5aab962ef4e5af1be0a3a50cc431d2", "prompt_answer", "Cancel"],
     [436, 41, "9649b112ff4250ea1ff9819010a47531", "prompt_message", "{path:?} already exists. Do you want to replace it?"],
     [438, 36, "8fc23cd361aecdb9e687744f3b489ccd", "prompt_detail", "A file or folder with the same name already exists. Replacing it will overwrite its current contents."],
     [440, 34, "ef31c3d35409a46828611927417dcbc9", "prompt_answer", "Replace"],
-    [440, 45, "ef31c3d35409a46828611927417dcbc9", "prompt_answer", "Cancel"],
     [458, 59, "1258c693dd085eca867ec5187d22bf6d", "error_prompt", "Failed to write lines"],
     [476, 47, "f2e5dfa5151b722b111c56df181da614", "error_prompt", "Failed to save"],
     [500, 20, "dbb76e2c899c82631c16c9d94504a43e", "error_prompt", "Failed to save"],
     [514, 24, "8b0bacdb3d26105ad71513db49f74894", "prompt_message", "{} already exists. Do you want to replace it?"],
     [521, 22, "e9512ec1b625bffc0e74f208de2410d8", "prompt_answer", "Replace"],
-    [521, 33, "e9512ec1b625bffc0e74f208de2410d8", "prompt_answer", "Cancel"],
     [532, 51, "91eaa1948e923913ad6d2e17efab95fe", "error_prompt", "Failed to :w"],
     [539, 43, "cf7a68eb329878d8aff47047cae80dbf", "error_prompt", "Failed to :w"],
-    [579, 25, "d7cf1efd0fe7caab4935c92b9db50809", "prompt_message", "Invalid argument: {}"],
-    [581, 18, "0e973554dc0c97f85883cf28693b54ad", "prompt_answer", "Cancel"]
+    [579, 25, "d7cf1efd0fe7caab4935c92b9db50809", "prompt_message", "Invalid argument: {}"]
   ],
   "crates/vim/src/helix.rs": [
     [35, 12, "8fde51b40f23f858b76537ac200047f9", "action_description", "Yanks the current selection or character if no selection."],
@@ -8026,8 +7996,7 @@
     [1868, 20, "989f1fd9ce15c98570115c03a9d01043", "workspace_error_message", "An update is required to continue using Zed AI."],
     [1874, 38, "0902f7475a367bc3eea0a2f73d931364", "workspace_error_action", "Update Zed"],
     [2106, 45, "4df15bbc91abb460bada655cd47f9e26", "error_prompt", "Error: {err}"],
-    [2121, 38, "525929d6d38c339f71b086844bc2412d", "error_prompt", "Error: {err}"],
-    [2221, 80, "5484b93d8df1b31acd3d7fa504d63cf3", "prompt_answer", "OK"]
+    [2121, 38, "525929d6d38c339f71b086844bc2412d", "error_prompt", "Error: {err}"]
   ],
   "crates/workspace/src/pane.rs": [
     [105, 4, "9d0fcc3b89f6897a6ca8411d1f328013", "action_description", "Activates a specific item in the pane by its index."],
@@ -8063,21 +8032,16 @@
     [1996, 24, "396f019a0ed963247c67c33737e643d5", "prompt_message", "Do you want to save changes to the following files?"],
     [1998, 26, "675d5b68b91bf5ce688420958e4c7732", "prompt_answer", "Save all"],
     [1998, 38, "675d5b68b91bf5ce688420958e4c7732", "prompt_answer", "Discard all"],
-    [1998, 53, "675d5b68b91bf5ce688420958e4c7732", "prompt_answer", "Cancel"],
     [2047, 45, "5ec475c1a6bd6bd19836dfcbe0d6cce4", "prompt_message", "Unable to save file: {err}"],
     [2049, 38, "57e3d3974cbfe13ff8e315052d5bbe16", "prompt_answer", "Close Without Saving"],
-    [2049, 62, "57e3d3974cbfe13ff8e315052d5bbe16", "prompt_answer", "Cancel"],
     [2242, 39, "26f1f2fca4c7f6e91bd6897f4a9f8eae", "prompt_message", "This file has changed on disk since you started editing it. Do you want to overwrite it?"],
     [2244, 38, "c9851e7b86cdb1a56f19f70b3abd0dd5", "prompt_message", "This file has been deleted on disk since you started editing it. Do you want to recreate it?"],
     [2317, 26, "38d419d2bc45379d9ea65e6662bdaf02", "prompt_answer", "Save"],
     [2317, 34, "38d419d2bc45379d9ea65e6662bdaf02", "prompt_answer", "Close"],
-    [2317, 43, "38d419d2bc45379d9ea65e6662bdaf02", "prompt_answer", "Cancel"],
     [2352, 26, "27d4984d9c1206eef61717070a6454bd", "prompt_answer", "Overwrite"],
     [2352, 39, "27d4984d9c1206eef61717070a6454bd", "prompt_answer", "Discard Edits"],
-    [2352, 56, "27d4984d9c1206eef61717070a6454bd", "prompt_answer", "Cancel"],
     [2395, 34, "46e51ffd61f3d200f8ecdd092b77308d", "prompt_answer", "Save"],
     [2395, 42, "46e51ffd61f3d200f8ecdd092b77308d", "prompt_answer", "Don't Save"],
-    [2395, 56, "46e51ffd61f3d200f8ecdd092b77308d", "prompt_answer", "Cancel"],
     [2902, 28, "b517489bae752b9b23aef592b8468f7e", "tooltip", "Unlock Tab"],
     [2904, 28, "9d80559b6579eabd3db93862a03e865a", "tooltip_meta", "This will make this tab editable"],
     [2908, 43, "c75f9336347b56c42b2a4409cd939bcf", "tooltip", "Locked Tab"],
@@ -8277,11 +8241,9 @@
     [839, 4, "47a35ec175856292e5f047d7a101ecae", "action_description", "Opens a new terminal with the specified working directory."],
     [3933, 28, "7bc7d6aefc9aa2795f5fe554c7f9380f", "prompt_message", "Do you want to leave the current call?"],
     [3935, 30, "a7ae5794d5ce478c9907b59c23228b08", "prompt_answer", "Close window and hang up"],
-    [3935, 58, "a7ae5794d5ce478c9907b59c23228b08", "prompt_answer", "Cancel"],
     [4169, 28, "d7d9db2b44bb82b1e34bf76a92730d1a", "prompt_message", "Do you want to save all changes in the following files?"],
     [4171, 30, "31e81b7f6ce816c1ecd9108162bf341d", "prompt_answer", "Save all"],
     [4171, 42, "31e81b7f6ce816c1ecd9108162bf341d", "prompt_answer", "Discard all"],
-    [4171, 57, "31e81b7f6ce816c1ecd9108162bf341d", "prompt_answer", "Cancel"],
     [4491, 28, "f4598e4161ea618114ca9a891471e02f", "error_prompt", "You cannot add folders to someone else's project"],
     [6912, 20, "67b538fa427d6f12b2d1d0326c7f28b3", "error_prompt", "Failed to join project"],
     [7978, 30, "26d15522f2ac5b83c05221a23b755598", "notification", "{display_path} is inside a WSL filesystem, some features may not work unless you open it with WSL remote"],
@@ -8318,16 +8280,13 @@
     [11238, 24, "bb3fd6bb5c859ba92aee01ce7374f2fd", "prompt_message", "Do you want to switch channels?"],
     [11239, 29, "d1a44c42822f4833960917b8f8e3c87d", "prompt_detail", "Leaving this call will unshare your current project."],
     [11240, 26, "7eb176c64273194309348dace3b1b891", "prompt_answer", "Yes, Join Channel"],
-    [11240, 47, "7eb176c64273194309348dace3b1b891", "prompt_answer", "Cancel"],
     [11445, 52, "2e06931378aa667d36828ddf918f4f46", "prompt_detail", "Please sign in to continue."],
     [11462, 32, "a2afdb74ae2403787b5d8122d70e08bd", "prompt_detail", "Please check your internet connection and try again."],
     [11468, 28, "bb55a42d7c556f076fc83e17e75d181f", "prompt_message", "Failed to join channel"],
-    [11470, 30, "29123d9205243c18e29b39027d810fd9", "prompt_answer", "OK"],
     [12064, 57, "22d34ee551ce6018a26fcc04bb0cbcf3", "error_prompt", "Error: {e}"],
     [12398, 49, "b40bf79dd1859ff3227b8420c8ecac08", "error_prompt", "'{path}' does not exist"],
     [12556, 20, "d8faf9f1c289ab94c7e247bf0bbd21f7", "prompt_message", "Are you sure you want to restart?"],
-    [12558, 22, "29af6a0d0bc4cc37f71a44dc631f8e21", "prompt_answer", "Restart"],
-    [12558, 33, "29af6a0d0bc4cc37f71a44dc631f8e21", "prompt_answer", "Cancel"]
+    [12558, 22, "29af6a0d0bc4cc37f71a44dc631f8e21", "prompt_answer", "Restart"]
   ],
   "crates/workspace/src/workspace_error.rs": [
     [84, 19, "13053cea057c3606b9ef9fcc89ad5b64", "workspace_error_action", "Dismiss"],
@@ -8400,7 +8359,6 @@
     [1687, 60, "ff657f56659a9810288c88b7623ef700", "button", "Copy"],
     [1805, 24, "6b150188f020603c00fad264c1b6f101", "prompt_message", "Are you sure you want to quit?"],
     [1807, 26, "a8007091fc8a729765c7bf86330404f7", "prompt_answer", "Quit"],
-    [1807, 34, "a8007091fc8a729765c7bf86330404f7", "prompt_answer", "Cancel"],
     [1967, 45, "2f72680fe2602d69da25f93470346765", "notification_message", "Open Settings File"],
     [2003, 41, "78f285987ed632b060825a0e74f104b9", "notification_message", "Open Settings File"],
     [2040, 49, "d3f247f5c6fe9dd9ab49acaa4ab55a68", "notification_message", "Open File"],
@@ -8542,7 +8500,6 @@
     [82, 41, "586586f193a3fcb351e0eb5c39961875", "prompt_answer", "No"],
     [83, 38, "915e9dcd24cb6a53552d5ff1d301df03", "prompt_answer", "Don't ask me again"],
     [106, 24, "0dfb2edddb85d29ac89e800aa6d68fe3", "prompt_message", "Failed to move Zed to Applications"],
-    [108, 26, "b5cdf1ec99b5694d8fe05be7e4cec01c", "prompt_answer", "OK"],
     [181, 38, "59910fbccbaa6b1338ee80c26595d34f", "label", "Installing Zed…"],
     [199, 46, "215d29c04c2caf9c4fc25a33fdcd0071", "label", "Moving Zed to Applications"],
     [201, 43, "d26d4ccc2e7e620b09a02ab0dd6ddb85", "label", "Zed will reopen when installation is complete."]

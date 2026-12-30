@@ -48,6 +48,20 @@ class CatalogTests(unittest.TestCase):
         self.assertFalse(loc.allowed(loc.MENU, "identifier", "Save"))
         self.assertFalse(loc.allowed("crates/workspace/src/notifications.rs", "button", "Allow"))
 
+    def test_prompt_button_roles_survive_localization(self):
+        path = "crates/workspace/src/pane.rs"
+        for label in ("Cancel", "OK", "cancel", "Ok"):
+            self.assertFalse(loc.allowed(path, "prompt_answer", label))
+            self.assertTrue(loc.allowed(path, "button", label))
+        self.assertTrue(loc.allowed(path, "prompt_answer", "Save"))
+        words = json.loads((loc.ROOT / "locales/zh-CN.json").read_bytes())
+        sites = json.loads((loc.ROOT / "locales/sites.json").read_bytes())
+        for entries in sites.values():
+            for _, _, _, kind, en in entries:
+                if kind == "prompt_answer":
+                    self.assertNotIn(en.lower(), {"ok", "cancel"})
+                    self.assertNotIn(words[en].lower(), {"ok", "cancel"})
+
     def test_docs_are_whole_comments_only(self):
         self.assertTrue(loc.check_span("  /// Find\n", 6, "action_description", "Find"))
         self.assertFalse(loc.check_span("  /// Find it", 6, "action_description", "Find"))

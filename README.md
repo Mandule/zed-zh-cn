@@ -25,9 +25,9 @@
 | 设置键、枚举值、命令标识、快捷键 | 保留原文，不新增 `ui_locale` 等配置 |
 | 应用标识、更新、网络、AI 和 Git | 不添加第三方逻辑，不替换官方服务，不修改 Cargo 依赖和官方打包脚本 |
 
-基准版本为 [v1.33.0](https://github.com/zed-industries/zed/commit/3b41dc26161f439597e42a189131869c46775d8c)。词典含 6,580 条译文，对应 329 个文件中的 8,114 处文本。这个数字只统计纳入白名单的位置。动态生成的命令名、部分下拉项和新版本新增的文案可能保留英文。译文包含机器翻译，欢迎按具体界面纠错。
+基准版本为 [v1.33.0](https://github.com/zed-industries/zed/commit/3b41dc26161f439597e42a189131869c46775d8c)。词典含 6,580 条译文，对应 329 个文件中的 8,071 处文本。这个数字只统计纳入白名单的位置。动态生成的命令名、部分下拉项和新版本新增的文案可能保留英文。译文包含机器翻译，欢迎按具体界面纠错。
 
-部分英文参与程序判断，需保留原文。例如 [GPUI 的窗口菜单](https://github.com/zed-industries/gpui/blob/72729192efec27c9f1072f5fba3c272dc38ee2fa/crates/gpui_macos/src/platform.rs#L299) 和 [LLM Providers 设置页](https://github.com/zed-industries/zed/blob/v1.33.0/crates/settings_ui/src/settings_ui.rs#L3882)。
+部分英文参与程序判断，需保留原文。弹窗中的 [Cancel 和 OK](https://github.com/zed-industries/gpui/blob/72729192efec27c9f1072f5fba3c272dc38ee2fa/crates/gpui/src/platform.rs#L3233-L3241) 决定按钮角色，因此只翻译普通控件上的同名文字。其他例子包括 [GPUI 的窗口菜单](https://github.com/zed-industries/gpui/blob/72729192efec27c9f1072f5fba3c272dc38ee2fa/crates/gpui_macos/src/platform.rs#L299) 和 [LLM Providers 设置页](https://github.com/zed-industries/zed/blob/v1.33.0/crates/settings_ui/src/settings_ui.rs#L3882)。
 
 ## 自动构建
 
