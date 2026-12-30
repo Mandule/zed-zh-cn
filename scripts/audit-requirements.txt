@@ -1,0 +1,7 @@
+# CPython 3.12 wheels for GitHub Ubuntu x86_64 and macOS arm64.
+tree-sitter==0.25.2 \
+    --hash=sha256:b43a9e4c89d4d0839de27cd4d6902d33396de700e9ff4c5ab7631f277a85ead9 \
+    --hash=sha256:c0c0ab5f94938a23fe81928a21cc0fac44143133ccc4eb7eeb1b92f84748331c
+tree-sitter-rust==0.24.0 \
+    --hash=sha256:bf2c1f4b87df568352a9e523600af7cb32c5748dc75275f4794d6f811ab13dfe \
+    --hash=sha256:a0a1a2694117a0e86e156b28ee7def810ec94e52402069bf805be22d43e3c1a1

@@ -1,0 +1,181 @@
+name: Zed 简体中文 · macOS ARM64
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build.yml'
+      - 'scripts/**'
+      - 'locales/**'
+      - 'tests/**'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "官方稳定版标签，例如 v1.33.0。留空使用最新稳定版"
+        type: string
+        required: false
+  schedule:
+    - cron: '27 3 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zed-zh-cn-macos
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      build: ${{ steps.resolve.outputs.build }}
+      tag: ${{ steps.resolve.outputs.tag }}
+      sha: ${{ steps.resolve.outputs.sha }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: 安装固定版本的 Rust 解析器并运行测试
+        run: |
+          python3 -m pip install --only-binary=:all: --require-hashes -r scripts/audit-requirements.txt
+          python3 -m unittest discover -s tests -v
+      - name: 检查官方稳定版
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED: ${{ inputs.version }}
+        run: python3 scripts/resolve.py
+      - name: 获取对应的官方源码
+        if: steps.resolve.outputs.build == 'true'
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          repository: zed-industries/zed
+          ref: ${{ steps.resolve.outputs.sha }}
+          path: upstream
+          persist-credentials: false
+      - name: 生成仅含简体中文文案的补丁与对应源码
+        if: steps.resolve.outputs.build == 'true'
+        env:
+          REV: ${{ steps.resolve.outputs.sha }}
+          TAG: ${{ steps.resolve.outputs.tag }}
+        run: bash scripts/prepare.sh
+      - if: steps.resolve.outputs.build == 'true'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: source
+          path: dist/
+          if-no-files-found: error
+          retention-days: 3
+
+  macos:
+    needs: prepare
+    if: needs.prepare.outputs.build == 'true'
+    runs-on: macos-15
+    timeout-minutes: 355
+    env:
+      TAG: ${{ needs.prepare.outputs.tag }}
+      REV: ${{ needs.prepare.outputs.sha }}
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      CARGO_BUILD_JOBS: '2'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          repository: zed-industries/zed
+          ref: ${{ needs.prepare.outputs.sha }}
+          path: upstream
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: source
+          path: source
+      - name: 校验源码与编译环境
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          test "$(git rev-parse HEAD)" = "$REV"
+          git apply --index ../source/zh-CN.patch
+          test "$(git write-tree)" = "$(cat ../source/source-tree.txt)"
+          git diff --exit-code
+          xcodebuild -version
+          xcrun --sdk macosx --show-sdk-version
+          df -h .
+          # Only this disposable GitHub VM needs disk space for Rust + dSYM files.
+          if [[ "$RUNNER_ENVIRONMENT" = github-hosted ]]; then
+            sudo rm -rf /Library/Developer/CoreSimulator
+          fi
+          df -h .
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: 使用原版打包脚本编译 Zed
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          export RELEASE_VERSION="${TAG#v}"
+          bash script/bundle-mac aarch64-apple-darwin
+      - name: 验证 DMG、架构、签名完整性与应用标识
+        run: |
+          set -euo pipefail
+          dmg=upstream/target/aarch64-apple-darwin/release/Zed-aarch64.dmg
+          hdiutil verify "$dmg"
+          mount="$RUNNER_TEMP/verify-zh"
+          mkdir -p "$mount" output
+          hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$mount" "$dmg"
+          trap 'hdiutil detach "$mount"' EXIT
+          app="$mount/Zed.app"
+          lipo -verify_arch arm64 "$app/Contents/MacOS/zed"
+          codesign --verify --deep --strict "$app"
+          test "$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")" = dev.zed.Zed
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "${TAG#v}"
+          cp "$dmg" "output/Zed-$TAG-zh-CN-macos-arm64.dmg"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: macos-arm64
+          path: output/*.dmg
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+
+  publish:
+    needs: [prepare, macos]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ needs.prepare.outputs.tag }}
+      REV: ${{ needs.prepare.outputs.sha }}
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: source
+          path: dist
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: macos-arm64
+          path: dist
+      - name: 发布 DMG、完整对应源码、补丁与 SHA-256
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -s "Zed-$TAG-zh-CN-macos-arm64.dmg"
+          test -s "zed-$TAG-zh-CN-source.tar.gz"
+          sha256sum -- * > ../SHA256SUMS
+          mv ../SHA256SUMS .
+          release="$TAG-zh.$GITHUB_RUN_NUMBER"
+          printf '%s\n\n' \
+            "非官方简体中文构建，适用于 Apple Silicon。基于 [Zed $TAG](https://github.com/zed-industries/zed/commit/$REV)。" \
+            "使用临时签名，未经 Apple 公证。沿用官方配置、数据目录和自动更新机制，官方更新可能恢复英文。" \
+            "请下载 .dmg。带 source 的压缩包提供已汉化的 Zed 源码，另附文案补丁、匹配报告和校验文件。" \
+            "由 GitHub Actions 于 $(date -u +%F) 生成。Zed 与译文按 GPL-3.0-or-later 及各组件原许可分发。" > ../notes.md
+          gh release create "$release" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Zed $TAG 简体中文 · macOS arm64 (#$GITHUB_RUN_NUMBER)" \
+            --notes-file ../notes.md ./*
