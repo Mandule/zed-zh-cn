@@ -120,8 +120,9 @@ jobs:
           export RELEASE_VERSION="${TAG#v}"
           bash script/bundle-mac aarch64-apple-darwin
       - name: 验证 DMG、架构、签名完整性与应用标识
+        id: verify
         run: |
-          set -euo pipefail
+          set -euxo pipefail
           dmg=upstream/target/aarch64-apple-darwin/release/Zed-aarch64.dmg
           hdiutil verify "$dmg"
           mount="$RUNNER_TEMP/verify-zh"
@@ -129,11 +130,20 @@ jobs:
           hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$mount" "$dmg"
           trap 'hdiutil detach "$mount"' EXIT
           app="$mount/Zed.app"
-          lipo -verify_arch arm64 "$app/Contents/MacOS/zed"
+          lipo "$app/Contents/MacOS/zed" -verify_arch arm64
           codesign --verify --deep --strict "$app"
           test "$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")" = dev.zed.Zed
           test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "${TAG#v}"
           cp "$dmg" "output/Zed-$TAG-zh-CN-macos-arm64.dmg"
+      - name: 验证失败时保留原始镜像供排查
+        if: failure() && steps.verify.outcome == 'failure'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: unverified-macos-arm64
+          path: upstream/target/aarch64-apple-darwin/release/Zed-aarch64.dmg
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: warn
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: macos-arm64
